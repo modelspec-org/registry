@@ -484,3 +484,19 @@ A change to `index.json` on `main` notifies the sites built from it, so they red
 Everything in this repository (the records, the collection definitions,
 `index.json`, the scripts) is [CC0-1.0](LICENSE). The models keep their own
 licences, which each entry states.
+
+
+## MeaningGraph consolidation preparation
+
+MeaningGraph is the umbrella registry for data models and semantic definitions.
+Logical data models can be used independently of semantic meanings. ModelSpec
+remains the supported document format and identifier protocol; existing registry
+records, model files and public addresses are unchanged.
+
+This repository still owns legacy model registration until an explicitly authorized
+cutover. The dormant authority policy and [compatibility/freeze tooling](docs/authority.md)
+prepare an exact-source reconciliation and one-writer transition. A rehearsal
+writes only a separate local bundle. It does not activate a fence, change public
+URLs, redirect modelspec.org, or publish data. Source and destination commits,
+compatibility bytes and retained history must be verified before a release owner
+can activate the reviewed projection-only policy.

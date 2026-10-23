@@ -32,6 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Validate the inGitDB database
         uses: ingitdb/ingitdb-action@ec621991c6ca57d45a252c7d140eea1624f42ab9 # main, 2026-08-31 (the action has no release tag for it)
         with:
@@ -42,7 +43,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Verify legacy writer authority and frozen input tree
+        id: authority
+        env:
+          AUTHORITY_BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-authority.mjs
+      - name: Prove the authority fence and reconciliation fail closed
+        run: npm run test:authority
       - name: Prove the checks fail on broken entries
+        if: steps.authority.outputs.mode != 'projection-only'
         run: npm test
       - name: Check every model at its pinned commit
         run: npm run check
@@ -51,6 +60,7 @@ jobs:
           npm run index
           git diff --exit-code -- index.json
       - name: Lint each model source with SpecScore's ModelSpec linter
+        if: steps.authority.outputs.mode != 'projection-only'
         run: npm run lint:hcl
       # The same CLI release as the validation above, checksum-verified, so the
       # tests can show inGitDB rejecting each broken constraint.

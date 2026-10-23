@@ -13,6 +13,8 @@
     "index": "node scripts/build-index.mjs",
     "lint:hcl": "node scripts/lint-hcl.mjs",
     "test": "node --test scripts/test.mjs",
+    "test:authority": "node --test scripts/test-authority.mjs",
+    "prepare:authority": "node scripts/prepare-authority.mjs",
     "test:ingitdb": "node --test scripts/test-ingitdb.mjs"
   },
   "dependencies": {

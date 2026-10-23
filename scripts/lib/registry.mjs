@@ -9,6 +9,7 @@
 // index.json (buildIndex) and checks that the committed one is what the records
 // and the repositories say.
 import { createHash } from 'node:crypto';
+import {assertLegacyWriter, readAuthorityPolicy, readLocal, verifyProjectionAuthority} from './authority.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isScalar, parse as parseYaml, parseDocument, visit } from 'yaml';
@@ -364,6 +365,7 @@ export function buildIndex(entries) {
 // that fails its checks has no entry and gives problems; a model in the earlier
 // spelling gives a notice, which is not a problem.
 export function loadModels({ root, urlFor, cacheDir = defaultCacheDir(), fetched = new Set(), branches = new Map() } = {}) {
+  assertLegacyWriter(root);
   const registry = readRegistry(root);
   const tracked = trackedCacheProblems(root);
   const problems = [...tracked, ...registry.problems, ...recordProblems(registry)];
@@ -387,6 +389,11 @@ export function loadModels({ root, urlFor, cacheDir = defaultCacheDir(), fetched
 // fetched and which default branches were read; by default each call starts afresh.
 export function checkRegistry(options = {}) {
   const { root } = options;
+  if (readAuthorityPolicy(root).mode === 'projection-only') {
+    const {bytes, index} = verifyProjectionAuthority(root);
+    const matches = existsSync(join(root, 'index.json')) && readLocal(root, 'index.json').equals(bytes);
+    return {problems: matches ? [] : ['index.json differs from the pinned shared-registry projection; run npm run index'], notices: [], models: index.models.length};
+  }
   const { problems, notices, entries, registry } = loadModels(options);
   const path = join(root, 'index.json');
   if (!existsSync(path)) problems.push('index.json is missing; run npm run index and commit it');
