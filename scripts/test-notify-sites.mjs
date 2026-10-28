@@ -12,7 +12,7 @@ import { GH_TIMEOUT_MS, SECRET_NAME, ghArguments, notifyAll, reasonText, redact,
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const REPOSITORY = 'modelspec-org/registry';
-const SITES = [{ repo: 'specscore/modelspec', secret: 'SITES_TRIGGER_TOKEN_SPECSCORE' }, { repo: 'sneat-co/meaninggraph', secret: 'SITES_TRIGGER_TOKEN_SNEAT_CO' }, { repo: 'openvaultdb/ovdb-directory', secret: 'SITES_TRIGGER_TOKEN_OPENVAULTDB' }];
+const SITES = [{ repo: 'specscore/modelspec', secret: 'SITES_TRIGGER_TOKEN_SPECSCORE' }, { repo: 'meaninggraph/meaninggraph', secret: 'SITES_TRIGGER_TOKEN_MEANINGGRAPH' }, { repo: 'openvaultdb/ovdb-directory', secret: 'SITES_TRIGGER_TOKEN_OPENVAULTDB' }];
 const SECRETS = [...new Set(SITES.map(site => site.secret))];
 const SHA = '0123456789abcdef0123456789abcdef01234567';
 const TOKENS = Object.fromEntries(SECRETS.map((name, i) => [name, `ghp_TESTTOKEN${i}0123456789abcdef`]));
