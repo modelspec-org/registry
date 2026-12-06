@@ -1844,7 +1844,7 @@ test('check.mjs prints notices on standard error only, and a notice never change
   assert.match(report.stderr[0], /^notice: models\/\$records\/fixture\.yaml: .* modelspec rewrite --write rewrites them$/);
 });
 
-test('lint-hcl.mjs: one notice for a source in the earlier spelling, none for the current one, and SpecScore\'s own advisory finding is ignored', () => {
+test('lint-hcl.mjs: one notice for a source in the earlier spelling, none for the current one, and SpecsCore\'s own advisory finding is ignored', () => {
   assert.equal(sourceNotices('models/$records/m.yaml', 'model/m.modelspec.hcl', fixtureHcl).length, 1);
   assert.deepEqual(sourceNotices('r', 'f', currentHcl), []);
   // A source the registry parser cannot read is the linter's to judge: no notice.
@@ -1925,7 +1925,7 @@ test('lint-hcl.mjs: ok lines on standard output; notices and errors on standard 
   const noticed = await lint({ current, earlier });
   assert.deepEqual(noticed, { status: 0, disposed: 1, calls: Array(2).fill(`${lintArguments.join(' ')} --no-telemetry`), log: [ok('current'), ok('earlier')], error: notice });
 
-  // A source SpecScore refuses (the records are read in the order of their file names) is an error line
+  // A source SpecsCore refuses (the records are read in the order of their file names) is an error line
   // on standard error and no ok line; the other sources are still linted, and the status is 1.
   const failed = await lint({ broken, current, earlier });
   assert.deepEqual(failed, { status: 1, disposed: 1, calls: Array(3).fill(`${lintArguments.join(' ')} --no-telemetry`), log: [ok('current'), ok('earlier')], error: ['error: models/$records/broken.yaml: model/fixture.modelspec.hcl: model.hcl:1 [error] fake finding', ...notice] });

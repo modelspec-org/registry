@@ -364,9 +364,9 @@ Three layers run in CI ([`.github/workflows/check.yml`](.github/workflows/check.
    refs, and `git fsck` passes; otherwise it is deleted and fetched again. A
    history clone is refreshed through its own remote, and is cloned again when
    that fails, so a publisher moving its default branch never breaks the check.
-3. **SpecScore's linter** (`npm run lint:hcl`, [`scripts/lint-hcl.mjs`](scripts/lint-hcl.mjs))
+3. **SpecsCore's linter** (`npm run lint:hcl`, [`scripts/lint-hcl.mjs`](scripts/lint-hcl.mjs))
    runs `specscore graph lint` over each HCL source. It reads both spellings of
-   ModelSpec and uses SpecScore's HCL parser to check the syntax, that the name in
+   ModelSpec and uses SpecsCore's HCL parser to check the syntax, that the name in
    a record, component, use or enum reference resolves to a concept of the module
    (of any kind: `record = "Money"` passes when `Money` is a component), reserved
    names, duplicate record types and enum values, and to refuse the removed and
@@ -377,12 +377,12 @@ Three layers run in CI ([`.github/workflows/check.yml`](.github/workflows/check.
    a dot in a concept name or a negative `max_len`; `npm run check` refuses each
    of them, with the registry's own parser and validator. For a source in the earlier
    spelling the script prints the registry's `notice:` (naming `modelspec rewrite
-   --write`); SpecScore's own advisory finding for it is ignored
+   --write`); SpecsCore's own advisory finding for it is ignored
    (`--ignore graph-model-deprecated-spelling`), so that the notice appears once.
-   That option needs SpecScore 0.55.0 or later: `SPECSCORE=<an older binary>`
+   That option needs SpecsCore 0.55.0 or later: `SPECSCORE=<an older binary>`
    fails every model with `Unknown graph rule "graph-model-deprecated-spelling"`.
    A notice never changes the exit status.
-   The SpecScore release is pinned by version and SHA-256, and
+   The SpecsCore release is pinned by version and SHA-256, and
    the hash is checked before every run, not only after a download: the cached
    archive must match it (or is downloaded again), and the binary is unpacked
    fresh from those verified bytes into a private directory that is removed

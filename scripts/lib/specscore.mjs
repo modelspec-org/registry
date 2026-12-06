@@ -1,4 +1,4 @@
-// The pinned SpecScore release that lints ModelSpec sources, CC0-1.0 like
+// The pinned SpecsCore release that lints ModelSpec sources, CC0-1.0 like
 // everything else here.
 //
 // Nothing that is run comes from a place a pull request can write. The release
@@ -22,7 +22,7 @@ export const builds = {
 // The arguments of the lint run. `--severity info` shows every finding in a failing run. The
 // advisory finding for a source in the earlier spelling is ignored: the script prints the
 // registry's own notice for it (sourceNotices), which names the file in the registry and
-// not the throwaway path SpecScore would, and one notice is enough.
+// not the throwaway path SpecsCore would, and one notice is enough.
 export const lintArguments = ['graph', 'lint', '--severity', 'info', '--ignore', 'graph-model-deprecated-spelling'];
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
